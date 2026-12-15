@@ -1,6 +1,15 @@
 # SIJ Alumni Connect — Buku Kontak & Direktori Alumni Sekolah Indonesia Jeddah
 
-Aplikasi web direktori alumni berbasis **CodeIgniter 3 (MVC Architecture)** untuk pendataan jejaring akademik, karier profesional, dan kontak lulusan **Sekolah Indonesia Jeddah (SIJ), Kingdom of Saudi Arabia**.
+Aplikasi web direktori alumni berbasis **CodeIgniter 3 (MVC Architecture)** untuk pendataan jejaring akademik, karier profesional, dan kontak lulusan **Sekolah Indonesia Jeddah (SIJ), Kingdom of Saudi Arabia**. Proyek ini disusun untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah Pemrograman CMS.
+
+---
+
+## Identitas Mahasiswa
+- **Nama:** Alif Maulana
+- **NIM:** 240631100059
+- **Kelas:** 5B
+- **Mata Kuliah:** Pemrograman CMS
+- **Dosen Pengampu:** Krisna Raditya Pratama, M.Pd.
 
 ---
 
@@ -58,3 +67,9 @@ Aplikasi web direktori alumni berbasis **CodeIgniter 3 (MVC Architecture)** untu
 - `application/models/Alumni_model.php` — Pengelola *query* database, pencarian multi-kriteria, *pagination*, dan agregasi statistik.
 - `application/views/alumni/` — Antarmuka pengguna (`index.php`, `login.php`, `tambah.php`, `edit.php`).
 - `application/views/errors/html/error_404.php` — Halaman error 404 kustom selaras dengan identitas visual aplikasi.
+
+---
+
+## Pernyataan Integritas Akademik & Sumber Bantuan
+- Seluruh data alumni yang tersimpan di dalam database (`db_alumni_sij.sql`) merupakan **data contoh (dummy)** yang dibuat untuk keperluan pengujian dan simulasi akademik, bukan data pribadi sensitif milik pihak lain.
+- Pengembangan struktur kode, perancangan skema database, dan penyusunan dokumentasi aplikasi ini dilakukan dengan bantuan asisten AI (**Gemini**) sebagai alat bantu pembelajaran, serta telah dipahami, diuji, dan disesuaikan sepenuhnya oleh penyusun.
