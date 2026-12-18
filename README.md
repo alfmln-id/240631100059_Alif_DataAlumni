@@ -3,11 +3,11 @@
 Aplikasi web direktori alumni berbasis **CodeIgniter 3 (MVC Architecture)** untuk pendataan jejaring akademik, karier profesional, dan kontak lulusan **Sekolah Indonesia Jeddah (SIJ), Kingdom of Saudi Arabia**.
 
 ## Identitas Mahasiswa
-- **Nama:** [Nama Lengkap Kamu]
-- **NIM:** [NIM Kamu]
-- **Kelas:** [Kelas Kamu]
+- **Nama:** Alif Maulana
+- **NIM:** 240631100059
+- **Kelas:** 5B
 - **Mata Kuliah:** Pemrograman CMS
-- **Dosen Pengampu:** [Nama Dosen Pengampu]
+- **Dosen Pengampu:** Krisna Raditya Pratama, M.Pd.
 
 ---
 
