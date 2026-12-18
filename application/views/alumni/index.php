@@ -29,7 +29,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Layered Surface Palette: Adem & Anti-Silau */
         html[data-bs-theme="light"] body {
             background-color: #dfe6ee;
             color: #1e293b;
@@ -39,7 +38,6 @@
             color: #cbd5e1;
         }
 
-        /* Top Institutional Header */
         .app-navbar {
             position: sticky;
             top: 0;
@@ -69,7 +67,6 @@
             box-shadow: 0 2px 6px rgba(7, 23, 44, 0.18);
         }
 
-        /* Masterpiece Cards */
         .sij-card {
             border-radius: 14px;
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -104,7 +101,6 @@
             color: #f1f5f9;
         }
 
-        /* Hero Banner Editorial dengan 4-Edge Vignette (Tanpa Celah Pinggir) */
         .hero-editorial {
             position: relative;
             overflow: hidden;
@@ -132,21 +128,6 @@
             box-shadow: 0 10px 28px rgba(7, 23, 44, 0.22);
         }
 
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.28);
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
         .btn-hero-action {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -161,7 +142,6 @@
             transform: translateY(-1px);
         }
 
-        /* KPI Icon Tile */
         .kpi-icon {
             width: 42px;
             height: 42px;
@@ -173,7 +153,6 @@
             font-size: 1.15rem;
         }
 
-        /* Directory Filter & Search */
         .filter-pill {
             display: inline-flex;
             align-items: center;
@@ -229,7 +208,6 @@
             font-size: 13.5px;
         }
 
-        /* Precision Table */
         .sij-table thead th {
             font-size: 11px;
             font-weight: 700;
@@ -303,7 +281,6 @@
             color: #60a5fa !important;
         }
 
-        /* Institutional E-Card Modal */
         .modal-content {
             border-radius: 16px !important;
         }
@@ -335,7 +312,6 @@
             border-radius: 10px;
         }
 
-        /* SweetAlert2 Styling */
         .sij-swal-popup {
             border-radius: 14px !important;
             padding: 1.5rem !important;
@@ -360,7 +336,6 @@
             margin: 14px 0;
         }
 
-        /* Help Widget & Footer */
         .help-trigger-btn {
             background-color: #081b33;
             color: #f1f5f9;
@@ -406,7 +381,6 @@
             }
         }
 
-        /* Print Layout */
         .print-header { display: none; }
         @media print {
             body {
@@ -431,7 +405,6 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-<!-- Top Institutional Navbar -->
 <nav class="navbar app-navbar py-2 px-3 no-print">
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2 fs-6" href="<?= base_url(); ?>">
@@ -466,20 +439,15 @@
 </nav>
 
 <div class="container my-4 flex-grow-1">
-    <!-- Kop Surat Resmi (Saat Cetak) -->
     <div class="print-header text-center">
         <h4 class="fw-bold mb-1 text-uppercase">Direktori & Buku Kontak Resmi Alumni</h4>
         <div class="fw-semibold">Sekolah Indonesia Jeddah (SIJ) &bull; Kingdom of Saudi Arabia</div>
         <small class="text-muted">Dicetak pada: <?= date('d/m/Y H:i'); ?> WIB &bull; Total Data: <?= $total_alumni; ?> Alumni</small>
     </div>
 
-    <!-- Hero Banner Editorial -->
     <div class="p-4 p-md-5 mb-4 hero-editorial no-print">
         <div class="row align-items-center w-100 g-3">
             <div class="col-lg-8">
-                <div class="hero-eyebrow mb-2">
-                    <i class="bi bi-patch-check-fill"></i> Portal Jejaring Alumni
-                </div>
                 <h2 class="fw-bold mb-2">Buku Kontak & Data Alumni SIJ</h2>
                 <p class="mb-4 text-white-50" style="max-width: 470px; font-size: 14.5px; line-height: 1.6;">
                     Basis data terpusat untuk pendataan jejaring akademik, karier profesional, dan silaturahmi lulusan Sekolah Indonesia Jeddah.
@@ -492,13 +460,13 @@
                         <button type="button" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2" data-bs-toggle="modal" data-bs-target="#importModal">
                             <i class="bi bi-upload me-1"></i> Import CSV
                         </button>
+                        <a href="<?= base_url('alumni/export_csv'); ?>" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                        </a>
+                        <button type="button" id="btnCopyBroadcast" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2" title="Salin daftar nama & kontak pada halaman ini">
+                            <i class="bi bi-clipboard me-1"></i> Salin Kontak
+                        </button>
                     <?php endif; ?>
-                    <a href="<?= base_url('alumni/export_csv'); ?>" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2">
-                        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
-                    </a>
-                    <button type="button" id="btnCopyBroadcast" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2" title="Salin semua nomor WhatsApp pada halaman ini">
-                        <i class="bi bi-clipboard me-1"></i> Salin Kontak
-                    </button>
                     <button type="button" onclick="window.print()" class="btn btn-hero-action fw-medium px-3 py-2 rounded-2">
                         <i class="bi bi-printer me-1"></i> Cetak Daftar
                     </button>
@@ -507,7 +475,6 @@
         </div>
     </div>
 
-    <!-- KPI & Sebaran Alumni -->
     <?php 
         $total_studi = $statistik['Mahasiswa (Indonesia)'] + $statistik['Studi Timur Tengah/Luar'];
         $total_kerja = $statistik['Bekerja / Profesional'];
@@ -610,7 +577,6 @@
         </div>
     </div>
 
-    <!-- Direktori Utama -->
     <div class="sij-card overflow-hidden">
         <div class="p-3 border-bottom" style="border-color: var(--bs-border-color) !important;">
             <div class="row g-3 align-items-center justify-content-between">
@@ -718,13 +684,21 @@
                     <?php else : ?>
                         <?php $no = $start + 1; foreach ($alumni as $row) : ?>
                         <?php 
-                            $wa_number = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $row['no_hp'] ?? ''));
                             $parts     = preg_split('/\s+/', trim($row['nama']));
                             $inisial   = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : ''));
                             $is_mhs    = stripos($row['pekerjaan'], 'mahasiswa') !== false;
                             $reg_id    = 'SIJ-' . $row['tahun_lulus'] . '-' . str_pad($row['id'], 3, '0', STR_PAD_LEFT);
                             $has_foto  = !empty($row['foto']) && file_exists(FCPATH . 'assets/uploads/' . $row['foto']);
                             $foto_src  = $has_foto ? base_url('assets/uploads/' . $row['foto']) : '';
+
+                            $raw_hp    = preg_replace('/[^0-9]/', '', $row['no_hp'] ?? '');
+                            if ($is_admin) {
+                                $tampil_hp = $row['no_hp'] ?: '-';
+                            } elseif (strlen($raw_hp) >= 7) {
+                                $tampil_hp = substr($raw_hp, 0, 4) . 'xxx' . substr($raw_hp, -3);
+                            } else {
+                                $tampil_hp = $raw_hp ? '08xxx' : '-';
+                            }
                         ?>
                         <tr>
                             <td class="text-center text-muted text-nowrap"><?= $no++; ?></td>
@@ -757,9 +731,12 @@
                             </td>
                             <td class="text-center text-nowrap">
                                 <?php if (!empty($row['no_hp'])) : ?>
-                                    <a href="https://wa.me/<?= $wa_number; ?>" target="_blank" class="btn btn-outline-success btn-sm rounded-2 px-2 alumni-hp-item" data-nama="<?= htmlspecialchars($row['nama']); ?>" data-hp="<?= htmlspecialchars($row['no_hp']); ?>" title="Hubungi via WhatsApp">
-                                        <i class="bi bi-whatsapp me-1"></i><?= htmlspecialchars($row['no_hp']); ?>
-                                    </a>
+                                    <span class="badge bg-secondary bg-opacity-15 text-body border border-secondary-subtle px-3 py-2 rounded-pill fw-medium alumni-hp-item"
+                                          data-nama="<?= htmlspecialchars($row['nama']); ?>"
+                                          data-hp="<?= htmlspecialchars($tampil_hp); ?>"
+                                          title="<?= $is_admin ? 'Kontak penuh (Mode Pengelola)' : 'Kontak disamarkan demi privasi alumni'; ?>">
+                                        <i class="bi bi-shield-lock me-1"></i><?= htmlspecialchars($tampil_hp); ?>
+                                    </span>
                                 <?php else : ?>
                                     <span class="text-muted">-</span>
                                 <?php endif; ?>
@@ -774,8 +751,7 @@
                                             data-masuk="<?= htmlspecialchars($row['tahun_masuk']); ?>"
                                             data-lulus="<?= htmlspecialchars($row['tahun_lulus']); ?>"
                                             data-pekerjaan="<?= htmlspecialchars($row['pekerjaan']); ?>"
-                                            data-hp="<?= htmlspecialchars($row['no_hp'] ?: '-'); ?>"
-                                            data-wa="<?= $wa_number; ?>"
+                                            data-hp="<?= htmlspecialchars($tampil_hp); ?>"
                                             data-foto="<?= $foto_src; ?>"
                                             title="Kartu Digital Alumni">
                                         <i class="bi bi-person-vcard"></i>
@@ -829,76 +805,96 @@
                     <div class="p-3 p-sm-4">
                         <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-white border-opacity-15">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="bg-warning text-dark rounded-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; flex-shrink: 0;">
-                                    <i class="bi bi-mortarboard-fill"></i>
+                                <div class="bg-warning text-dark rounded-2 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; flex-shrink: 0;">
+                                    <i class="bi bi-mortarboard-fill fs-6"></i>
                                 </div>
                                 <div>
                                     <div class="fw-bold small text-uppercase lh-1" style="letter-spacing: 0.6px;">Sekolah Indonesia Jeddah</div>
-                                    <small class="text-white-50" style="font-size: 10.5px;">Direktori Resmi Alumni &bull; Kingdom of Saudi Arabia</small>
+                                    <small class="text-white-50" style="font-size: 10.5px;">Kartu Identitas Alumni &bull; Jeddah, K.S.A.</small>
                                 </div>
                             </div>
                             <span class="badge bg-warning text-dark rounded-2 px-2 py-1 fw-bold" id="modalRegId">#SIJ-2024-001</span>
                         </div>
 
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div id="modalAvatarBox" style="flex-shrink: 0;">
-                                <div class="rounded-3 bg-light text-dark fw-bold fs-3 d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;" id="modalInisial">
-                                    A
+                        <div class="row g-3 align-items-center">
+                            <div class="col-sm-5">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div id="modalAvatarBox" style="flex-shrink: 0;">
+                                        <div class="rounded-3 bg-light text-dark fw-bold fs-3 d-flex align-items-center justify-content-center" style="width: 64px; height: 64px;" id="modalInisial">
+                                            A
+                                        </div>
+                                        <img id="modalFotoImg" src="" alt="Foto Alumni" class="rounded-3 object-fit-cover border border-2 border-warning d-none" width="64" height="64">
+                                    </div>
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        <div class="text-warning fw-semibold mb-1 text-nowrap" style="font-size: 11px;" id="modalAngkatan">Angkatan 2021 – 2024</div>
+                                        <h6 class="fw-bold mb-1 text-white lh-snug" id="modalNama">Nama Alumni</h6>
+                                        <div class="text-white-50" style="font-size: 10.5px;">
+                                            <i class="bi bi-patch-check-fill text-warning me-1"></i>Terverifikasi &bull; SIJ Connect
+                                        </div>
+                                    </div>
                                 </div>
-                                <img id="modalFotoImg" src="" alt="Foto Alumni" class="rounded-3 object-fit-cover border border-2 border-warning d-none" width="72" height="72">
                             </div>
-                            <div>
-                                <div class="text-warning small fw-semibold mb-1" id="modalAngkatan">Angkatan 2021 – 2024</div>
-                                <h5 class="fw-bold mb-0 text-white lh-sm" id="modalNama">Nama Alumni</h5>
-                            </div>
-                        </div>
 
-                        <div class="ecard-meta-panel p-3 d-flex align-items-center justify-content-between gap-3">
-                            <div class="flex-grow-1">
-                                <div class="mb-2">
-                                    <div class="text-white-50 text-uppercase" style="font-size: 10px; letter-spacing: 0.5px;">Afiliasi Studi / Karier</div>
-                                    <div class="fw-semibold small text-white lh-sm" id="modalPekerjaan">-</div>
+                            <div class="col-sm-7">
+                                <div class="ecard-meta-panel p-3 d-flex flex-column justify-content-between gap-2">
+                                    <div>
+                                        <div class="text-white-50 text-uppercase" style="font-size: 9.5px; letter-spacing: 0.6px;">Afiliasi Studi / Karier</div>
+                                        <div class="fw-semibold small text-white lh-sm mt-1" id="modalPekerjaan">-</div>
+                                    </div>
+                                    <div class="pt-2 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between gap-2">
+                                        <div>
+                                            <div class="text-white-50 text-uppercase" style="font-size: 9.5px; letter-spacing: 0.6px;">
+                                                <?= $is_admin ? 'Kontak Alumni' : 'Kontak Terbatas'; ?>
+                                            </div>
+                                            <div class="fw-bold text-warning small" id="modalHp">-</div>
+                                        </div>
+                                        <?php if (!$is_admin) : ?>
+                                            <span class="text-white-50 text-end" style="font-size: 10px; max-width: 130px; line-height: 1.25;">
+                                                Hubungi Admin untuk kontak lengkap
+                                            </span>
+                                        <?php endif; ?>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="text-white-50 text-uppercase" style="font-size: 10px; letter-spacing: 0.5px;">Kontak WhatsApp</div>
-                                    <div class="fw-bold text-warning small" id="modalHp">-</div>
-                                </div>
-                            </div>
-                            <div class="bg-white p-1 rounded-2 flex-shrink-0 text-center">
-                                <img id="modalQrCode" src="" alt="QR WhatsApp" width="64" height="64">
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="row g-2">
-                    <div class="col-6 col-sm-3">
-                        <button type="button" class="btn btn-outline-secondary w-100 rounded-2 btn-sm py-2 fw-medium" id="btnCopyHp">
-                            <i class="bi bi-clipboard me-1"></i> Salin No
+                    <?php if ($is_admin) : ?>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-secondary w-100 rounded-2 btn-sm py-2 fw-medium" id="btnCopyHp">
+                                <i class="bi bi-clipboard me-1"></i> Salin No
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-primary w-100 rounded-2 btn-sm py-2 fw-medium" id="btnDownloadCard">
+                                <i class="bi bi-download me-1"></i> Simpan PNG
+                            </button>
+                        </div>
+                    <?php else : ?>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-outline-primary w-100 rounded-2 btn-sm py-2 fw-medium" id="btnDownloadCard">
+                                <i class="bi bi-download me-1"></i> Simpan E-Card (PNG)
+                            </button>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                <?php if (!$is_admin) : ?>
+                    <div class="text-center mt-3 pt-2 border-top">
+                        <button type="button" class="btn btn-link btn-sm text-decoration-none text-muted p-0" id="btnOpenKoreksiFromCard">
+                            <i class="bi bi-pencil-square me-1"></i> Data milik Anda belum sesuai? Ajukan pembaruan data
                         </button>
                     </div>
-                    <div class="col-6 col-sm-4">
-                        <button type="button" class="btn btn-outline-primary w-100 rounded-2 btn-sm py-2 fw-medium" id="btnDownloadCard">
-                            <i class="bi bi-download me-1"></i> Simpan PNG
-                        </button>
-                    </div>
-                    <div class="col-12 col-sm-5">
-                        <a href="#" target="_blank" id="modalWaLink" class="btn btn-success w-100 rounded-2 btn-sm fw-medium py-2">
-                            <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp
-                        </a>
-                    </div>
-                </div>
-                <div class="text-center mt-3 pt-2 border-top">
-                    <button type="button" class="btn btn-link btn-sm text-decoration-none text-muted p-0" id="btnOpenKoreksiFromCard">
-                        <i class="bi bi-pencil-square me-1"></i> Data milik Anda belum sesuai? Ajukan pembaruan data
-                    </button>
-                </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
 </div>
 
-<!-- MODAL AJUKAN PERUBAHAN DATA (Untuk Alumni Publik) -->
+<!-- MODAL AJUKAN PERUBAHAN DATA (Untuk Alumni / Pengunjung) -->
+<?php if (!$is_admin) : ?>
 <div class="modal fade" id="koreksiModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content overflow-hidden">
@@ -941,6 +937,7 @@
         </div>
     </div>
 </div>
+<?php endif; ?>
 
 <!-- MODAL IMPORT CSV (Khusus Admin) -->
 <?php if ($is_admin) : ?>
@@ -987,7 +984,7 @@
                 </div>
                 <div class="p-3 rounded-3 bg-body-tertiary border mb-2">
                     <strong>View (views/alumni/*.php)</strong>
-                    <div class="text-muted mt-1">Antarmuka responsif berbasis Bootstrap 5, Chart.js, E-Card QR Code, serta mode cetak resmi.</div>
+                    <div class="text-muted mt-1">Antarmuka responsif berbasis Bootstrap 5, Chart.js, E-Card digital, serta mode cetak resmi.</div>
                 </div>
                 <div class="p-3 rounded-3 bg-body-tertiary border">
                     <strong>Controller (Alumni.php)</strong>
@@ -998,7 +995,7 @@
     </div>
 </div>
 
-<!-- Pusat Bantuan Direktori (Tanpa Tautan Admin Publik) -->
+<!-- Pusat Bantuan Direktori -->
 <div class="position-fixed bottom-0 end-0 p-3 p-md-4 no-print" style="z-index: 1040;">
     <div class="dropup">
         <button type="button" class="btn help-trigger-btn shadow d-flex align-items-center gap-2 rounded-pill px-3 py-2 fw-semibold" 
@@ -1017,16 +1014,16 @@
                 </div>
             </div>
             <div class="small text-muted mb-2">
-                <div class="fw-semibold text-body mb-1"><i class="bi bi-person-vcard text-primary me-1"></i> Kartu Digital & QR</div>
-                Klik nama alumni atau ikon kartu di kolom aksi untuk mengunduh E-Card PNG dan memindai QR WhatsApp.
+                <div class="fw-semibold text-body mb-1"><i class="bi bi-person-vcard text-primary me-1"></i> Kartu Digital Alumni</div>
+                Klik nama alumni atau ikon kartu di kolom aksi untuk melihat E-Card dan menyimpannya sebagai gambar PNG.
             </div>
             <div class="small text-muted mb-2">
-                <div class="fw-semibold text-body mb-1"><i class="bi bi-printer text-info me-1"></i> Cetak & Ekspor Data</div>
+                <div class="fw-semibold text-body mb-1"><i class="bi bi-printer text-info me-1"></i> Cetak Daftar</div>
                 Gunakan tombol <strong>Cetak Daftar</strong> pada banner atas untuk mencetak direktori berformat kop surat resmi.
             </div>
             <div class="small text-muted mb-0">
-                <div class="fw-semibold text-body mb-1"><i class="bi bi-pencil-square text-warning me-1"></i> Pembaruan Data</div>
-                Untuk pembaruan data studi atau nomor kontak, silakan hubungi koordinator angkatan SIJ.
+                <div class="fw-semibold text-body mb-1"><i class="bi bi-shield-lock text-warning me-1"></i> Privasi Kontak</div>
+                Nomor kontak disamarkan sebagian untuk menjaga privasi alumni; hubungi admin jika memerlukan kontak lengkap.
             </div>
         </div>
     </div>
@@ -1047,20 +1044,23 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
 <script>
-document.getElementById('btnCopyBroadcast').addEventListener('click', function() {
-    const items = document.querySelectorAll('.alumni-hp-item');
-    if (items.length === 0) {
-        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: 'Tidak ada kontak di daftar ini.', showConfirmButton: false, timer: 2000, customClass: { popup: 'sij-swal-popup' } });
-        return;
-    }
-    const listText = Array.from(items).map((el, idx) => `${idx + 1}. ${el.getAttribute('data-nama')} (${el.getAttribute('data-hp')})`).join('\n');
-    navigator.clipboard.writeText(listText);
-    Swal.fire({
-        toast: true, position: 'top-end', icon: 'success',
-        title: `${items.length} kontak alumni berhasil disalin!`,
-        showConfirmButton: false, timer: 2500, customClass: { popup: 'sij-swal-popup' }
+const btnCopyBroadcast = document.getElementById('btnCopyBroadcast');
+if (btnCopyBroadcast) {
+    btnCopyBroadcast.addEventListener('click', function() {
+        const items = document.querySelectorAll('.alumni-hp-item');
+        if (items.length === 0) {
+            Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: 'Tidak ada kontak di daftar ini.', showConfirmButton: false, timer: 2000, customClass: { popup: 'sij-swal-popup' } });
+            return;
+        }
+        const listText = Array.from(items).map((el, idx) => `${idx + 1}. ${el.getAttribute('data-nama')} (${el.getAttribute('data-hp')})`).join('\n');
+        navigator.clipboard.writeText(listText);
+        Swal.fire({
+            toast: true, position: 'top-end', icon: 'success',
+            title: `${items.length} kontak alumni berhasil disalin!`,
+            showConfirmButton: false, timer: 2500, customClass: { popup: 'sij-swal-popup' }
+        });
     });
-});
+}
 
 const ctx = document.getElementById('alumniChart');
 new Chart(ctx, {
@@ -1092,7 +1092,6 @@ document.querySelectorAll('.btn-detail').forEach(btn => {
         const nama    = this.getAttribute('data-nama');
         const inisial = this.getAttribute('data-inisial');
         const hp      = this.getAttribute('data-hp');
-        const wa      = this.getAttribute('data-wa');
         const foto    = this.getAttribute('data-foto');
 
         currentHp   = hp;
@@ -1102,7 +1101,7 @@ document.querySelectorAll('.btn-detail').forEach(btn => {
         document.getElementById('modalNama').textContent = nama;
         document.getElementById('modalAngkatan').textContent = `Angkatan ${this.getAttribute('data-masuk')} – ${this.getAttribute('data-lulus')}`;
         document.getElementById('modalPekerjaan').textContent = this.getAttribute('data-pekerjaan');
-        document.getElementById('modalHp').textContent = hp;
+        document.getElementById('modalHp').textContent = hp || '-';
 
         const inisialEl = document.getElementById('modalInisial');
         const fotoImgEl = document.getElementById('modalFotoImg');
@@ -1116,31 +1115,23 @@ document.querySelectorAll('.btn-detail').forEach(btn => {
             fotoImgEl.classList.add('d-none');
         }
 
-        const qrData = hp !== '-' ? `https://wa.me/${wa}` : `Alumni SIJ: ${nama}`;
-        document.getElementById('modalQrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrData)}`;
-
-        const waBtn = document.getElementById('modalWaLink');
-        if (hp !== '-') {
-            waBtn.href = `https://wa.me/${wa}`;
-            waBtn.classList.remove('disabled');
-        } else {
-            waBtn.href = '#';
-            waBtn.classList.add('disabled');
-        }
         detailModal.show();
     });
 });
 
-document.getElementById('btnCopyHp').addEventListener('click', function() {
-    if (currentHp && currentHp !== '-') {
-        navigator.clipboard.writeText(currentHp);
-        Swal.fire({
-            toast: true, position: 'top-end', icon: 'info',
-            title: 'Nomor kontak berhasil disalin!', showConfirmButton: false, timer: 2000,
-            customClass: { popup: 'sij-swal-popup' }
-        });
-    }
-});
+const btnCopyHp = document.getElementById('btnCopyHp');
+if (btnCopyHp) {
+    btnCopyHp.addEventListener('click', function() {
+        if (currentHp && currentHp !== '-') {
+            navigator.clipboard.writeText(currentHp);
+            Swal.fire({
+                toast: true, position: 'top-end', icon: 'info',
+                title: 'Nomor kontak berhasil disalin!', showConfirmButton: false, timer: 2000,
+                customClass: { popup: 'sij-swal-popup' }
+            });
+        }
+    });
+}
 
 document.getElementById('btnDownloadCard').addEventListener('click', function() {
     const cardElement = document.getElementById('ecardCaptureArea');
@@ -1152,30 +1143,33 @@ document.getElementById('btnDownloadCard').addEventListener('click', function() 
     });
 });
 
-// Pengajuan Perubahan Data Alumni
-const koreksiModal = new bootstrap.Modal(document.getElementById('koreksiModal'));
-document.getElementById('btnOpenKoreksiFromCard').addEventListener('click', function() {
-    document.getElementById('korNama').value      = currentNama;
-    document.getElementById('korReg').value       = document.getElementById('modalRegId').textContent;
-    document.getElementById('korPekerjaan').value = document.getElementById('modalPekerjaan').textContent;
-    document.getElementById('korHp').value        = currentHp !== '-' ? currentHp : '';
-    detailModal.hide();
-    koreksiModal.show();
-});
+const btnOpenKoreksi = document.getElementById('btnOpenKoreksiFromCard');
+const koreksiModalEl = document.getElementById('koreksiModal');
+if (btnOpenKoreksi && koreksiModalEl) {
+    const koreksiModal = new bootstrap.Modal(koreksiModalEl);
+    btnOpenKoreksi.addEventListener('click', function() {
+        document.getElementById('korNama').value      = currentNama;
+        document.getElementById('korReg').value       = document.getElementById('modalRegId').textContent;
+        document.getElementById('korPekerjaan').value = document.getElementById('modalPekerjaan').textContent;
+        document.getElementById('korHp').value        = '';
+        detailModal.hide();
+        koreksiModal.show();
+    });
 
-document.getElementById('formKoreksiData').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const adminWa = '6281234567890'; // Ganti dengan nomor WhatsApp Koordinator / Admin SIJ
-    const nama    = document.getElementById('korNama').value.trim();
-    const reg     = document.getElementById('korReg').value.trim() || '-';
-    const lulus   = document.getElementById('korLulus').value.trim();
-    const pek     = document.getElementById('korPekerjaan').value.trim();
-    const hp      = document.getElementById('korHp').value.trim();
+    document.getElementById('formKoreksiData').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const adminWa = '6281234567890'; // Ganti dengan nomor WhatsApp Koordinator / Admin SIJ
+        const nama    = document.getElementById('korNama').value.trim();
+        const reg     = document.getElementById('korReg').value.trim() || '-';
+        const lulus   = document.getElementById('korLulus').value.trim();
+        const pek     = document.getElementById('korPekerjaan').value.trim();
+        const hp      = document.getElementById('korHp').value.trim();
 
-    const pesan = `Assalamu'alaikum Admin Direktori Alumni SIJ,%0A%0ASaya ingin mengajukan pembaruan data alumni:%0A• *Nama:* ${encodeURIComponent(nama)}%0A• *ID Registrasi:* ${encodeURIComponent(reg)}%0A• *Tahun Lulus:* ${encodeURIComponent(lulus)}%0A• *Studi / Karier Baru:* ${encodeURIComponent(pek)}%0A• *No. WhatsApp Baru:* ${encodeURIComponent(hp)}%0A%0ATerima kasih.`;
-    window.open(`https://wa.me/${adminWa}?text=${pesan}`, '_blank');
-    koreksiModal.hide();
-});
+        const pesan = `Assalamu'alaikum Admin Direktori Alumni SIJ,%0A%0ASaya ingin mengajukan pembaruan data alumni:%0A• *Nama:* ${encodeURIComponent(nama)}%0A• *ID Registrasi:* ${encodeURIComponent(reg)}%0A• *Tahun Lulus:* ${encodeURIComponent(lulus)}%0A• *Studi / Karier Baru:* ${encodeURIComponent(pek)}%0A• *No. WhatsApp Baru:* ${encodeURIComponent(hp)}%0A%0ATerima kasih.`;
+        window.open(`https://wa.me/${adminWa}?text=${pesan}`, '_blank');
+        koreksiModal.hide();
+    });
+}
 
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon   = document.getElementById('themeIcon');
